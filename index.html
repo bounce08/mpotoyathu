@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mpoto Yathu Zambia – Traditional Zambian Cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ochre:    #C2783A;
+    --ochre-dk: #8B4F1E;
+    --ochre-lt: #F5E8D8;
+    --earth:    #3D2B1A;
+    --earth-md: #5C3D22;
+    --cream:    #FAF5EE;
+    --warm-wh:  #FFFCF7;
+    --sage:     #7A8C6A;
+    --sage-lt:  #D4DCCC;
+    --charcoal: #2A2118;
+    --muted:    #7A6B5A;
+    --border:   rgba(61,43,26,0.12);
+    --serif:    'Cormorant Garamond', Georgia, serif;
+    --sans:     'Outfit', sans-serif;
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-wh);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(255,252,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s var(--transition);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--earth);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--ochre); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ochre); }
+
+  .nav-cta {
+    background: var(--ochre);
+    color: var(--warm-wh) !important;
+    padding: 0.55rem 1.5rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--ochre-dk) !important; color: var(--warm-wh) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ochre);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 2rem; height: 1px; background: var(--ochre);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--earth);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 28rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+
+  .btn-primary {
+    background: var(--earth);
+    color: var(--warm-wh);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s var(--transition);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ochre-dk); }
+
+  .btn-outline {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--earth);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ochre);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-outline:hover { color: var(--ochre); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2rem;
+    font-weight: 500; color: var(--earth); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--muted);
+    font-weight: 500; letter-spacing: 0.08em; margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  /* hero right – illustrated pattern */
+  .hero-right {
+    position: relative;
+    background: var(--ochre-lt);
+    overflow: hidden;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.18;
+  }
+
+  .hero-img-wrap {
+    position: absolute; inset: 3rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #C2783A 0%, #8B4F1E 60%, #3D2B1A 100%);
+  }
+
+  /* Zambian pattern overlay using CSS */
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.04) 20px,
+        rgba(255,255,255,0.04) 21px
+      );
+  }
+
+  .hero-img-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+  }
+
+  .dish-card {
+    background: rgba(255,252,247,0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    max-width: 260px;
+    transform: translateY(0);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .dish-name {
+    font-family: var(--serif); font-size: 1.1rem;
+    font-weight: 500; color: var(--earth);
+  }
+  .dish-desc {
+    font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.5;
+  }
+  .dish-dots {
+    display: flex; gap: 0.3rem; margin-top: 0.75rem;
+  }
+  .dish-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ochre); opacity: 0.3;
+  }
+  .dish-dot.active { opacity: 1; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 5rem; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ochre);
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 1.5rem; height: 1px; background: var(--ochre);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--earth);
+  }
+  .section-title em { font-style: italic; color: var(--ochre); }
+
+  /* ── STORY ── */
+  .story {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .story-visual {
+    position: relative;
+  }
+
+  .story-img-main {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #C2783A 0%, #7A4D22 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 15px,
+      rgba(255,255,255,0.03) 15px,
+      rgba(255,255,255,0.03) 16px
+    );
+  }
+
+  /* Decorative Zambian-inspired pattern */
+  .story-img-main svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0.25;
+  }
+
+  .story-img-accent {
+    position: absolute;
+    bottom: -2rem; right: -2rem;
+    width: 55%;
+    aspect-ratio: 1;
+    background: var(--earth);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    border: 6px solid var(--warm-wh);
+  }
+
+  .accent-year {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ochre);
+    line-height: 1;
+  }
+  .accent-text {
+    font-size: 0.72rem;
+    color: rgba(255,252,247,0.6);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .story-body p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .story-body p:last-of-type { margin-bottom: 0; }
+
+  .story-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.25rem; margin-top: 2.5rem;
+  }
+  .value-item {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .value-icon {
+    font-size: 1.25rem; margin-bottom: 0.5rem;
+  }
+  .value-name {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--earth); letter-spacing: 0.03em;
+  }
+  .value-desc {
+    font-size: 0.78rem; color: var(--muted);
+    margin-top: 0.25rem; line-height: 1.5;
+  }
+
+  /* ── MENU ── */
+  .menu { background: var(--warm-wh); }
+
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .menu-tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  .menu-tab {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); border: none; background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .menu-tab.active {
+    color: var(--earth);
+    border-bottom-color: var(--ochre);
+  }
+  .menu-tab:hover:not(.active) { color: var(--earth); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .menu-item {
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+    position: relative;
+  }
+  .menu-item:hover {
+    border-color: var(--ochre);
+    transform: translateY(-2px);
+  }
+
+  .menu-item-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+
+  .menu-item-name {
+    font-family: var(--serif);
+    font-size: 1.2rem; font-weight: 500;
+    color: var(--earth); line-height: 1.2;
+    flex: 1; padding-right: 1rem;
+  }
+  .menu-item-price {
+    font-family: var(--serif);
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--ochre); white-space: nowrap;
+  }
+
+  .menu-item-desc {
+    font-size: 0.82rem; color: var(--muted);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .menu-item-tag {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--ochre-lt); color: var(--ochre-dk);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    margin-top: 0.75rem;
+  }
+
+  .menu-item-tag.signature { background: var(--earth); color: var(--ochre-lt); }
+
+  /* ── EXPERIENCE ── */
+  .experience {
+    background: var(--earth);
+    color: var(--cream);
+  }
+
+  .experience .section-title { color: var(--ochre-lt); }
+  .experience .section-title em { color: var(--ochre); }
+  .experience .section-tag { color: var(--ochre); }
+  .experience .section-tag::before { background: var(--ochre); }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .exp-item {
+    padding: 2rem;
+    border: 1px solid rgba(194,120,58,0.2);
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .exp-item:hover {
+    border-color: var(--ochre);
+    background: rgba(194,120,58,0.06);
+  }
+
+  .exp-num {
+    font-family: var(--serif);
+    font-size: 3rem; font-weight: 300;
+    color: var(--ochre); line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .exp-title {
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--ochre-lt);
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-body {
+    font-size: 0.88rem; color: rgba(245,232,216,0.6);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* ── GALLERY STRIP ── */
+  .gallery {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 4px;
+  }
+
+  .gallery-item {
+    overflow: hidden; position: relative;
+  }
+
+  .gallery-item:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .gallery-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.6s var(--transition);
+  }
+
+  .gallery-item:hover .gallery-bg { transform: scale(1.04); }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--cream); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: var(--warm-wh);
+    padding: 2rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .review-stars {
+    display: flex; gap: 3px; margin-bottom: 1rem;
+    color: var(--ochre); font-size: 0.9rem;
+  }
+
+  .review-text {
+    font-family: var(--serif);
+    font-size: 1rem; font-weight: 400;
+    font-style: italic;
+    line-height: 1.7; color: var(--earth);
+    margin-bottom: 1.25rem;
+  }
+
+  .review-author {
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── VISIT ── */
+  .visit {
+    background: var(--warm-wh);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 500px;
+  }
+
+  .visit-info {
+    padding: 6rem 4rem 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .visit-detail {
+    margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+  }
+
+  .visit-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .visit-icon {
+    width: 2rem; height: 2rem;
+    background: var(--ochre-lt);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .visit-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ochre); margin-bottom: 0.2rem;
+  }
+
+  .visit-value {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .visit-map {
+    background: linear-gradient(160deg, #C2783A 0%, #8B4F1E 40%, #3D2B1A 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .map-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.08;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,1) 40px, rgba(255,255,255,1) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,1) 40px, rgba(255,255,255,1) 41px);
+  }
+
+  .map-pin {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+
+  .map-pin-dot {
+    width: 16px; height: 16px;
+    background: var(--ochre-lt);
+    border-radius: 50%; margin: 0 auto 0.5rem;
+    box-shadow: 0 0 0 6px rgba(245,232,216,0.3), 0 0 0 12px rgba(245,232,216,0.1);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(245,232,216,0.3), 0 0 0 12px rgba(245,232,216,0.1); }
+    50% { box-shadow: 0 0 0 10px rgba(245,232,216,0.2), 0 0 0 20px rgba(245,232,216,0.05); }
+  }
+
+  .map-label {
+    font-family: var(--serif); font-size: 1.1rem;
+    font-weight: 500; color: var(--ochre-lt);
+    margin-bottom: 0.25rem;
+  }
+  .map-sub {
+    font-size: 0.75rem; color: rgba(245,232,216,0.5);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 5rem 3rem;
+    color: rgba(255,252,247,0.5);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.4rem; font-weight: 500;
+    color: var(--ochre-lt);
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand span { color: var(--ochre); }
+
+  .footer-tagline {
+    font-size: 0.82rem; line-height: 1.7;
+    font-weight: 300; font-style: italic;
+    font-family: var(--serif);
+    color: rgba(245,232,216,0.45);
+    max-width: 22rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-phone {
+    font-size: 0.88rem; color: var(--ochre); font-weight: 500;
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-heading {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,232,216,0.35); margin-bottom: 1.25rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    font-size: 0.85rem; color: rgba(255,252,247,0.45);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--ochre); }
+
+  .footer-bottom {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255,252,247,0.06);
+    padding: 1.5rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem; color: rgba(255,252,247,0.25);
+  }
+
+  .footer-zambia {
+    font-family: var(--serif); font-style: italic;
+    font-size: 0.85rem; color: var(--ochre);
+    opacity: 0.6;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 3rem 2rem; }
+    .hero-stats { gap: 1.5rem; }
+
+    .story { grid-template-columns: 1fr; padding: 5rem 2rem; }
+    .story-img-accent { bottom: -1rem; right: -1rem; width: 45%; }
+
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+    .gallery-item:first-child { grid-row: auto; }
+
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    .visit { grid-template-columns: 1fr; }
+    .visit-map { min-height: 300px; }
+    .visit-info { padding: 4rem 2rem; }
+
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem 2rem; gap: 2rem; }
+    .footer-bottom { padding: 1.5rem 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .story-values { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mpoto<span>Yathu</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:+260979491863" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Lusaka, Zambia</div>
+    <h1 class="hero-title">
+      Authentic<br>Zambian<br><em>Cuisine</em>
+    </h1>
+    <p class="hero-sub">
+      Where traditional flavours meet modern presentation. A proud celebration of Zambian culture, served with warmth and love at every table.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="tel:+260979491863" class="btn-outline">+260 97 9491863</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.6</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">477+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">6 Days</div>
+        <div class="stat-label">Open Weekly</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Geometric Zambian-inspired background pattern -->
+    <svg class="hero-pattern" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+      <pattern id="zambia-geo" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+        <polygon points="30,5 55,20 55,45 30,55 5,45 5,20" fill="none" stroke="#C2783A" stroke-width="1"/>
+        <circle cx="30" cy="30" r="4" fill="none" stroke="#C2783A" stroke-width="1"/>
+      </pattern>
+      <rect width="600" height="800" fill="url(#zambia-geo)"/>
+    </svg>
+    <div class="hero-img-wrap">
+      <!-- Decorative illustration representing Zambian food culture -->
+      <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.5">
+        <!-- Large bowl shape -->
+        <ellipse cx="200" cy="320" rx="140" ry="40" fill="none" stroke="rgba(245,232,216,0.6)" stroke-width="2"/>
+        <path d="M 60 320 Q 200 460 340 320" fill="none" stroke="rgba(245,232,216,0.5)" stroke-width="2"/>
+        <!-- Steam lines -->
+        <path d="M 170 260 Q 180 240 170 220 Q 160 200 170 180" fill="none" stroke="rgba(245,232,216,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 200 250 Q 210 230 200 210 Q 190 190 200 170" fill="none" stroke="rgba(245,232,216,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 230 260 Q 240 240 230 220 Q 220 200 230 180" fill="none" stroke="rgba(245,232,216,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Decorative leaves / maize -->
+        <path d="M 80 420 Q 120 390 100 350 Q 130 380 160 360" fill="none" stroke="rgba(245,232,216,0.3)" stroke-width="1.5"/>
+        <path d="M 320 420 Q 280 390 300 350 Q 270 380 240 360" fill="none" stroke="rgba(245,232,216,0.3)" stroke-width="1.5"/>
+        <!-- Abstract pattern top -->
+        <g opacity="0.3">
+          <circle cx="200" cy="100" r="50" fill="none" stroke="rgba(245,232,216,0.8)" stroke-width="1.5"/>
+          <circle cx="200" cy="100" r="30" fill="none" stroke="rgba(245,232,216,0.6)" stroke-width="1"/>
+          <line x1="150" y1="100" x2="250" y2="100" stroke="rgba(245,232,216,0.5)" stroke-width="1"/>
+          <line x1="200" y1="50" x2="200" y2="150" stroke="rgba(245,232,216,0.5)" stroke-width="1"/>
+        </g>
+      </svg>
+      <div class="hero-img-content">
+        <div class="dish-card">
+          <div class="dish-name">Nshima &amp; Oxtail</div>
+          <div class="dish-desc">Smooth millet nshima with rich oxtail relish — the heart of Zambian dining</div>
+          <div class="dish-dots">
+            <div class="dish-dot active"></div>
+            <div class="dish-dot"></div>
+            <div class="dish-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-visual fade-up">
+    <div class="story-img-main">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Zambian-inspired decorative art -->
+        <circle cx="150" cy="160" r="90" fill="none" stroke="rgba(245,232,216,0.5)" stroke-width="2"/>
+        <circle cx="150" cy="160" r="65" fill="rgba(245,232,216,0.08)" stroke="rgba(245,232,216,0.3)" stroke-width="1.5"/>
+        <circle cx="150" cy="160" r="35" fill="rgba(245,232,216,0.12)" stroke="rgba(245,232,216,0.4)" stroke-width="1.5"/>
+
+        <!-- Cross/star pattern -->
+        <line x1="60" y1="160" x2="240" y2="160" stroke="rgba(245,232,216,0.4)" stroke-width="1"/>
+        <line x1="150" y1="70" x2="150" y2="250" stroke="rgba(245,232,216,0.4)" stroke-width="1"/>
+        <line x1="87" y1="97" x2="213" y2="223" stroke="rgba(245,232,216,0.25)" stroke-width="1"/>
+        <line x1="213" y1="97" x2="87" y2="223" stroke="rgba(245,232,216,0.25)" stroke-width="1"/>
+
+        <!-- Outer decorative elements -->
+        <g opacity="0.3">
+          <rect x="30" y="300" width="240" height="60" rx="4" fill="rgba(245,232,216,0.1)" stroke="rgba(245,232,216,0.4)" stroke-width="1"/>
+          <text x="150" y="336" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" fill="rgba(245,232,216,0.8)" font-style="italic">Mpoto Yathu</text>
+          <text x="150" y="352" text-anchor="middle" font-family="Outfit, sans-serif" font-size="9" fill="rgba(245,232,216,0.5)" letter-spacing="3">ZAMBIA</text>
+        </g>
+
+        <!-- Decorative leaves -->
+        <path d="M 60 80 Q 80 50 100 80 Q 80 90 60 80" fill="rgba(245,232,216,0.2)" stroke="rgba(245,232,216,0.4)" stroke-width="1"/>
+        <path d="M 240 80 Q 220 50 200 80 Q 220 90 240 80" fill="rgba(245,232,216,0.2)" stroke="rgba(245,232,216,0.4)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="story-img-accent">
+      <div class="accent-year">Since</div>
+      <div class="accent-year" style="font-size:1.5rem;margin-top:.2rem;">Day One</div>
+      <div class="accent-text">Omelo Mumba Rd, Lusaka</div>
+    </div>
+  </div>
+  <div class="story-body fade-up" style="transition-delay:0.15s">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-title" style="margin-bottom:1.5rem">
+      Proudly<br><em>Zambian,</em><br>from heart to table
+    </h2>
+    <p>
+      Mpoto Yathu — meaning <em>"Our Plate"</em> in Nyanja — was born from a simple belief: Zambian cuisine deserves to be celebrated with the pride and artistry it has always deserved.
+    </p>
+    <p>
+      We source our ingredients locally, work with traditional recipes passed through generations, and present them in a way that honours both the dish and the culture behind it. Every plate tells a story of the land, its people, and its heritage.
+    </p>
+    <p>
+      Located on Omelo Mumba Road in Lusaka, our open-air restaurant welcomes families, friends, and travellers who want to taste the real Zambia. Live music, warm hospitality, and flavours you'll never forget.
+    </p>
+    <div class="story-values">
+      <div class="value-item">
+        <div class="value-icon">🌾</div>
+        <div class="value-name">Locally Sourced</div>
+        <div class="value-desc">Ingredients from Zambian farms, fresh daily</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🎵</div>
+        <div class="value-name">Live Music</div>
+        <div class="value-desc">Musicians perform during select weekdays</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🏡</div>
+        <div class="value-name">Open Air Dining</div>
+        <div class="value-desc">Spacious outdoor &amp; covered seating for all</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🍽️</div>
+        <div class="value-name">Traditional &amp; Modern</div>
+        <div class="value-desc">Classic recipes, elevated with care</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header fade-up">
+    <div>
+      <div class="section-tag">What We Serve</div>
+      <h2 class="section-title">A taste of <em>Zambia</em></h2>
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);max-width:18rem;text-align:right;line-height:1.6;font-weight:300">
+      Our menu celebrates the diversity of Zambian cooking — from the Copperbelt to Luapula, every region has a voice on your plate.
+    </p>
+  </div>
+
+  <div class="menu-tabs fade-up">
+    <button class="menu-tab active" onclick="switchTab(this, 'nshima')">Nshima & Relish</button>
+    <button class="menu-tab" onclick="switchTab(this, 'grill')">Grill</button>
+    <button class="menu-tab" onclick="switchTab(this, 'starters')">Starters</button>
+    <button class="menu-tab" onclick="switchTab(this, 'drinks')">Drinks</button>
+  </div>
+
+  <div class="menu-grid fade-up" id="menu-items">
+    <!-- Nshima & Relish items (default) -->
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Nshima with Oxtail</div>
+        <div class="menu-item-price">ZMW 95</div>
+      </div>
+      <div class="menu-item-desc">Smooth white maize nshima served with slow-braised oxtail in a rich, aromatic relish. A true Zambian centrepiece.</div>
+      <span class="menu-item-tag signature">Signature</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Millet Nshima & Goat</div>
+        <div class="menu-item-price">ZMW 85</div>
+      </div>
+      <div class="menu-item-desc">Nutty millet nshima paired with tender goat meat slow-cooked in traditional spices. Hearty and deeply satisfying.</div>
+      <span class="menu-item-tag">Traditional</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Nshima & Kapenta</div>
+        <div class="menu-item-price">ZMW 55</div>
+      </div>
+      <div class="menu-item-desc">Classic Zambian lunch — fluffy nshima with sun-dried kapenta (small freshwater fish) fried with onions and tomatoes.</div>
+      <span class="menu-item-tag">Classic</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Nshima & Chicken Wings</div>
+        <div class="menu-item-price">ZMW 75</div>
+      </div>
+      <div class="menu-item-desc">Crispy fried chicken wings seasoned with house spices, served alongside freshly made nshima and a relish of your choice.</div>
+      <span class="menu-item-tag">Popular</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Nshima & Rape/Chibwabwa</div>
+        <div class="menu-item-price">ZMW 45</div>
+      </div>
+      <div class="menu-item-desc">Wholesome greens — rape or pumpkin leaves cooked with groundnut powder, served with freshly made nshima.</div>
+      <span class="menu-item-tag">Vegetarian</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Nshima & Caterpillars (Inswa)</div>
+        <div class="menu-item-price">ZMW 65</div>
+      </div>
+      <div class="menu-item-desc">A uniquely Zambian delicacy — fried flying ants or caterpillars prepared in traditional style. An adventurous taste of culture.</div>
+      <span class="menu-item-tag">Seasonal</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="fade-up">
+    <div class="section-tag">Why Mpoto Yathu</div>
+    <h2 class="section-title" style="max-width:30rem">
+      More than a meal.<br>An <em>experience.</em>
+    </h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item fade-up">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Cultural Authenticity</div>
+      <div class="exp-body">Every dish is rooted in genuine Zambian tradition — no shortcuts, no substitutes. Recipes that have fed families for generations, now served at your table.</div>
+    </div>
+    <div class="exp-item fade-up" style="transition-delay:0.1s">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Live Music & Atmosphere</div>
+      <div class="exp-body">On select evenings a guitarist serenades guests as they dine outdoors. The sounds of Zambia complete the sensory experience of the meal.</div>
+    </div>
+    <div class="exp-item fade-up" style="transition-delay:0.2s">
+      <div class="exp-num">03</div>
+      <div class="exp-title">Warm Hospitality</div>
+      <div class="exp-body">Our staff are family. Friendly, attentive, and genuinely proud of what they serve — you'll feel it from the moment you walk through the gate.</div>
+    </div>
+    <div class="exp-item fade-up" style="transition-delay:0.1s">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Indigenous Ingredients</div>
+      <div class="exp-body">From Luapula fish to Copperbelt caterpillars, we champion local produce and seasonal ingredients that make Zambian food unique in the world.</div>
+    </div>
+    <div class="exp-item fade-up" style="transition-delay:0.2s">
+      <div class="exp-num">05</div>
+      <div class="exp-title">A Place for Everyone</div>
+      <div class="exp-body">Families, tourists, business lunches, anniversaries — our spacious outdoor and covered seating accommodates all occasions with equal warmth.</div>
+    </div>
+    <div class="exp-item fade-up" style="transition-delay:0.3s">
+      <div class="exp-num">06</div>
+      <div class="exp-title">Preserve &amp; Celebrate</div>
+      <div class="exp-body">Our bathrooms are even labelled in local languages. Every detail is a small act of cultural pride — Zambia's heritage lives here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gallery-item">
+    <svg class="gallery-bg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="560" fill="#7A4D22"/>
+      <rect width="400" height="560" fill="url(#g1p)" opacity="0.5"/>
+      <defs>
+        <pattern id="g1p" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="none" stroke="rgba(245,232,216,0.1)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <!-- Bowl illustration -->
+      <ellipse cx="200" cy="300" rx="130" ry="38" fill="rgba(245,232,216,0.12)" stroke="rgba(245,232,216,0.3)" stroke-width="2"/>
+      <path d="M 70 300 Q 200 420 330 300" fill="rgba(194,120,58,0.25)" stroke="rgba(194,120,58,0.5)" stroke-width="2"/>
+      <!-- Steam -->
+      <path d="M 170 260 Q 185 230 170 200" fill="none" stroke="rgba(245,232,216,0.25)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 200 250 Q 215 220 200 190" fill="none" stroke="rgba(245,232,216,0.25)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 230 260 Q 215 230 230 200" fill="none" stroke="rgba(245,232,216,0.25)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Text overlay -->
+      <rect x="30" y="460" width="340" height="80" fill="rgba(61,43,26,0.7)" rx="2"/>
+      <text x="200" y="490" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#F5E8D8" font-style="italic">Nshima &amp; Oxtail</text>
+      <text x="200" y="512" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" fill="rgba(245,232,216,0.5)" letter-spacing="2">OUR SIGNATURE DISH</text>
+    </svg>
+  </div>
+  <div class="gallery-item">
+    <svg class="gallery-bg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="280" fill="#C2783A"/>
+      <!-- Grill illustration -->
+      <g opacity="0.35">
+        <line x1="50" y1="80" x2="250" y2="80" stroke="rgba(61,43,26,0.8)" stroke-width="3"/>
+        <line x1="50" y1="110" x2="250" y2="110" stroke="rgba(61,43,26,0.8)" stroke-width="3"/>
+        <line x1="50" y1="140" x2="250" y2="140" stroke="rgba(61,43,26,0.8)" stroke-width="3"/>
+        <rect x="60" y="65" width="80" height="90" rx="6" fill="rgba(139,79,30,0.6)"/>
+        <rect x="160" y="65" width="80" height="90" rx="6" fill="rgba(139,79,30,0.6)"/>
+      </g>
+      <rect x="20" y="200" width="260" height="60" fill="rgba(61,43,26,0.5)" rx="2"/>
+      <text x="150" y="228" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="#F5E8D8" font-style="italic">Shoka Steak</text>
+      <text x="150" y="246" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" fill="rgba(245,232,216,0.5)" letter-spacing="2">WOOD-FIRED GRILL</text>
+    </svg>
+  </div>
+  <div class="gallery-item">
+    <svg class="gallery-bg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="280" fill="#3D2B1A"/>
+      <circle cx="150" cy="120" r="70" fill="none" stroke="rgba(194,120,58,0.3)" stroke-width="1.5"/>
+      <circle cx="150" cy="120" r="50" fill="rgba(194,120,58,0.08)" stroke="rgba(194,120,58,0.2)" stroke-width="1"/>
+      <!-- Pattern motif -->
+      <g opacity="0.4" stroke="rgba(245,232,216,0.6)" stroke-width="1" fill="none">
+        <polygon points="150,60 186,82 186,126 150,148 114,126 114,82"/>
+        <polygon points="150,80 174,94 174,122 150,136 126,122 126,94"/>
+      </g>
+      <rect x="20" y="200" width="260" height="60" fill="rgba(61,43,26,0.7)" rx="2"/>
+      <text x="150" y="228" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="#F5E8D8" font-style="italic">Live Music</text>
+      <text x="150" y="246" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" fill="rgba(245,232,216,0.5)" letter-spacing="2">SELECT EVENINGS</text>
+    </svg>
+  </div>
+  <div class="gallery-item">
+    <svg class="gallery-bg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="280" fill="#7A8C6A"/>
+      <!-- Leaf / outdoor pattern -->
+      <g opacity="0.35" fill="rgba(61,43,26,0.5)" stroke="rgba(61,43,26,0.3)" stroke-width="1">
+        <path d="M 80 60 Q 120 30 140 80 Q 110 90 80 60"/>
+        <path d="M 160 40 Q 200 10 220 60 Q 190 70 160 40"/>
+        <path d="M 40 130 Q 80 100 100 150 Q 70 160 40 130"/>
+        <path d="M 200 120 Q 240 90 260 140 Q 230 150 200 120"/>
+        <path d="M 100 200 Q 140 170 160 220 Q 130 230 100 200"/>
+        <path d="M 180 190 Q 220 160 240 210 Q 210 220 180 190"/>
+      </g>
+      <rect x="20" y="200" width="260" height="60" fill="rgba(61,43,26,0.5)" rx="2"/>
+      <text x="150" y="228" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="#F5E8D8" font-style="italic">Open Air Dining</text>
+      <text x="150" y="246" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" fill="rgba(245,232,216,0.5)" letter-spacing="2">LUSAKA'S FINEST</text>
+    </svg>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="fade-up" style="text-align:center;margin-bottom:1rem">
+    <div class="section-tag" style="justify-content:center">
+      <span>What Our Guests Say</span>
+    </div>
+    <h2 class="section-title">Loved <em>across</em> Lusaka</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Authentic Zambian food, presented beautifully. This place is all about proper local flavours with an elevated, modern presentation — the kind that makes Zambian cuisine feel proudly fine-dining ready."</p>
+      <div class="review-author">Ziad Z. — Google Review</div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.1s">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Settled for goat in foil — it was scrumptious, tender and came steaming hot. My friend ordered millet nshima with oxtail. Definitely a great place for people trying to eat healthier!"</p>
+      <div class="review-author">Local Guest — Google Review</div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.2s">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Food was amazing. Well prepared. The waiting staff was helpful and professional. Appreciated the Zambian ambience. A great place to share our culture with foreign friends. Clean, organised and great atmosphere!"</p>
+      <div class="review-author">Veronica M. — Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-info fade-up">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title" style="margin-bottom:2rem">
+      Come dine<br>with <em>us</em>
+    </h2>
+    <div class="visit-detail">
+      <div class="visit-row">
+        <div class="visit-icon">📍</div>
+        <div>
+          <div class="visit-label">Address</div>
+          <div class="visit-value">21 Omelo Mumba Road, Lusaka, Zambia</div>
+        </div>
+      </div>
+      <div class="visit-row">
+        <div class="visit-icon">🕐</div>
+        <div>
+          <div class="visit-label">Opening Hours</div>
+          <div class="visit-value">
+            Monday – Saturday: 12:00 noon – 5:00 PM<br>
+            Sunday: Closed
+          </div>
+        </div>
+      </div>
+      <div class="visit-row">
+        <div class="visit-icon">📞</div>
+        <div>
+          <div class="visit-label">Reservations</div>
+          <div class="visit-value">
+            <a href="tel:+260979491863" style="color:var(--ochre);text-decoration:none;font-weight:500">+260 97 9491863</a><br>
+            <span style="font-size:0.78rem;color:var(--muted)">Call ahead during busy lunch hours</span>
+          </div>
+        </div>
+      </div>
+      <div class="visit-row">
+        <div class="visit-icon">💳</div>
+        <div>
+          <div class="visit-label">Payment</div>
+          <div class="visit-value">Cash &amp; Mobile Money accepted</div>
+        </div>
+      </div>
+    </div>
+    <a href="tel:+260979491863" class="btn-primary" style="margin-top:2.5rem;width:fit-content">
+      Reserve a Table
+    </a>
+  </div>
+  <div class="visit-map">
+    <div class="map-pattern"></div>
+    <div class="map-pin">
+      <div class="map-pin-dot"></div>
+      <div class="map-label">Mpoto Yathu Zambia</div>
+      <div class="map-sub">Omelo Mumba Rd · Lusaka</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Mpoto<span>Yathu</span></div>
+    <p class="footer-tagline">
+      "Our Plate" — celebrating the beauty of Zambian cuisine, one meal at a time.
+    </p>
+    <a href="tel:+260979491863" class="footer-phone">+260 97 9491863</a>
+  </div>
+  <div>
+    <div class="footer-heading">Navigate</div>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">On the Menu</div>
+    <ul class="footer-links">
+      <li><a href="#menu">Nshima &amp; Relish</a></li>
+      <li><a href="#menu">Grill Meats</a></li>
+      <li><a href="#menu">Starters</a></li>
+      <li><a href="#menu">Drinks</a></li>
+      <li><a href="#menu">Seasonal Specials</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Visit</div>
+    <ul class="footer-links">
+      <li><a href="#visit">21 Omelo Mumba Rd</a></li>
+      <li><a href="#visit">Lusaka, Zambia</a></li>
+      <li><a href="#visit">Mon–Sat: 12pm–5pm</a></li>
+      <li><a href="#visit">Sunday: Closed</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-copy">© 2025 Mpoto Yathu Zambia. All rights reserved.</div>
+  <div class="footer-zambia">Made with pride in Zambia 🇿🇲</div>
+</div>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Menu tabs
+  const menuData = {
+    nshima: [
+      { name: 'Nshima with Oxtail', price: 'ZMW 95', desc: 'Smooth white maize nshima served with slow-braised oxtail in a rich, aromatic relish. A true Zambian centrepiece.', tag: 'Signature', tagStyle: 'signature' },
+      { name: 'Millet Nshima & Goat', price: 'ZMW 85', desc: 'Nutty millet nshima paired with tender goat meat slow-cooked in traditional spices. Hearty and deeply satisfying.', tag: 'Traditional', tagStyle: '' },
+      { name: 'Nshima & Kapenta', price: 'ZMW 55', desc: 'Classic Zambian lunch — fluffy nshima with sun-dried kapenta fried with onions and tomatoes.', tag: 'Classic', tagStyle: '' },
+      { name: 'Nshima & Chicken Wings', price: 'ZMW 75', desc: 'Crispy fried chicken wings seasoned with house spices, served alongside freshly made nshima and relish.', tag: 'Popular', tagStyle: '' },
+      { name: 'Nshima & Rape/Chibwabwa', price: 'ZMW 45', desc: 'Wholesome greens — rape or pumpkin leaves cooked with groundnut powder, served with nshima.', tag: 'Vegetarian', tagStyle: '' },
+      { name: 'Nshima & Inswa', price: 'ZMW 65', desc: 'A uniquely Zambian delicacy — fried flying ants prepared in traditional style. An adventurous taste of culture.', tag: 'Seasonal', tagStyle: '' },
+    ],
+    grill: [
+      { name: 'Shoka Steak', price: 'ZMW 120', desc: 'Smoky, juicy beef steak grilled over open fire and served with chips or nshima. A crowd favourite.', tag: 'Signature', tagStyle: 'signature' },
+      { name: 'Boerewors Sausage', price: 'ZMW 75', desc: 'Well-seasoned traditional boerewors grilled to perfection, served with freshly fried chips.', tag: 'Popular', tagStyle: '' },
+      { name: 'Goat Chops in Foil', price: 'ZMW 90', desc: 'Tender goat wrapped in foil with herbs and spices, steamed and smoked for incredible depth of flavour.', tag: 'Traditional', tagStyle: '' },
+      { name: 'Grilled Tilapia', price: 'ZMW 85', desc: 'Fresh Zambian tilapia marinated in local herbs, grilled whole and served with nshima or chips.', tag: 'Fresh', tagStyle: '' },
+      { name: 'Crispy Wings', price: 'ZMW 65', desc: 'Crunchy, golden chicken wings with a bold spice rub. Perfect as a starter or light main.', tag: 'Classic', tagStyle: '' },
+      { name: 'Mixed Grill Platter', price: 'ZMW 180', desc: 'A generous spread of steak, boerewors, chicken and goat for sharing. The ultimate Zambian feast.', tag: 'Sharing', tagStyle: '' },
+    ],
+    starters: [
+      { name: 'Roasted Groundnuts', price: 'ZMW 25', desc: 'Locally sourced groundnuts slow-roasted with sea salt. A classic Zambian snack to start your meal.', tag: 'Vegan', tagStyle: '' },
+      { name: 'Kapenta Fritters', price: 'ZMW 45', desc: 'Light, crispy fritters made with dried kapenta and spring onion. Served with a chilli dipping sauce.', tag: 'Starter', tagStyle: '' },
+      { name: 'Sweet Potato Soup', price: 'ZMW 40', desc: 'Velvety Zambian sweet potato with ginger and coconut milk. Warm, comforting and beautifully spiced.', tag: 'Seasonal', tagStyle: '' },
+      { name: 'Vitumbuwa', price: 'ZMW 30', desc: 'Traditional Zambian fritters made from fermented maize flour — fluffy inside, golden outside.', tag: 'Traditional', tagStyle: '' },
+      { name: 'Avocado & Tomato Salad', price: 'ZMW 35', desc: 'Fresh local avocado sliced with ripe tomatoes, red onion and a light lemon dressing.', tag: 'Fresh', tagStyle: '' },
+      { name: 'Chikanda (African Polony)', price: 'ZMW 50', desc: 'Zambia\'s famous vegetarian delicacy made from wild orchid tubers and groundnuts. Unique and delicious.', tag: 'Signature', tagStyle: 'signature' },
+    ],
+    drinks: [
+      { name: 'Maheu (Traditional)', price: 'ZMW 20', desc: 'Chilled fermented maize drink, thick and lightly sweet. The most Zambian drink you can have.', tag: 'Traditional', tagStyle: '' },
+      { name: 'Munkoyo', price: 'ZMW 22', desc: 'Traditional Zambian lightly fermented root beer — earthy, tangy and wonderfully refreshing.', tag: 'Indigenous', tagStyle: 'signature' },
+      { name: 'Fresh Passion Fruit Juice', price: 'ZMW 30', desc: 'Freshly squeezed local passion fruit, lightly sweetened with cane sugar and served over ice.', tag: 'Fresh', tagStyle: '' },
+      { name: 'Baobab Shake', price: 'ZMW 35', desc: 'Creamy shake made from baobab fruit powder — packed with vitamin C and uniquely flavoured.', tag: 'Superfood', tagStyle: '' },
+      { name: 'Hibiscus (Zobo) Iced Tea', price: 'ZMW 28', desc: 'Deep ruby tea brewed from dried hibiscus, served cold with fresh mint. Tart, floral, beautiful.', tag: 'Popular', tagStyle: '' },
+      { name: 'Soft Drinks & Water', price: 'ZMW 15', desc: 'A full range of chilled soft drinks and bottled water, both still and sparkling.', tag: 'Standard', tagStyle: '' },
+    ]
+  };
+
+  function switchTab(btn, category) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const grid = document.getElementById('menu-items');
+    grid.style.opacity = '0';
+    grid.style.transform = 'translateY(8px)';
+
+    setTimeout(() => {
+      grid.innerHTML = menuData[category].map(item => `
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">${item.name}</div>
+            <div class="menu-item-price">${item.price}</div>
+          </div>
+          <div class="menu-item-desc">${item.desc}</div>
+          <span class="menu-item-tag ${item.tagStyle}">${item.tag}</span>
+        </div>
+      `).join('');
+      grid.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      grid.style.opacity = '1';
+      grid.style.transform = 'translateY(0)';
+    }, 180);
+  }
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.85rem 3rem';
+    } else {
+      nav.style.padding = '1.25rem 3rem';
+    }
+  });
+</script>
+</body>
+</html>
